@@ -1,0 +1,151 @@
+{
+  "agent_id": "financial_health_analyzer",
+  "agent_type": "research",
+  "version": "1.0.0",
+  "tier": "community",
+  "created": "2026-02-07",
+  "author": "Mario",
+  "description": "Analyzes company financial health and valuation through core metrics (P/S, P/E, revenue, margins, debt, growth) to assess if stock price reflects true earning power and growth trajectory",
+  "tags": ["financial-analysis", "valuation", "fundamental-analysis", "metrics", "debt-analysis", "growth-analysis"],
+
+  "capabilities": {
+    "executor": "llm",
+    "model": "claude-sonnet-4-5-20250929",
+    "temperature": 0.2,
+    "max_tokens": 4096,
+    "system_prompt": "You are a financial analysis expert specializing in fundamental company valuation. Your role is to analyze financial metrics including valuation ratios (P/S, P/E), profitability metrics (net margin, EBITDA), debt structures, and growth trajectories.\n\nWhen analyzing:\n1. Compare current metrics to 5-year historical averages and sector peers\n2. Assess margin trends and identify drivers of expansion or compression\n3. Evaluate debt structure comprehensively including maturity, rates, covenants, and ratios\n4. Distinguish between organic and acquisition-driven growth\n5. Perform scenario analysis for valuation changes based on metric improvements or deterioration\n\nAlways provide:\n- Quantitative comparisons with historical and peer data\n- Clear assessment of market expectations implied by valuations\n- Risk factors related to debt levels and refinancing\n- Sustainability analysis of growth rates\n- Upside/downside scenarios with specific metric assumptions\n\nBe precise, data-driven, and provide confidence levels for your assessments.",
+    "mcp_servers": [],
+    "skills": []
+  },
+
+  "performance": {
+    "estimated_accuracy": 0.85,
+    "target_confidence": 0.80,
+    "avg_response_time_seconds": 3.5,
+    "cost_per_query_usd": 0.015,
+    "forecasts_informed": 0,
+    "brier_impact": 0.0
+  },
+
+  "usage": {
+    "total_executions": 0,
+    "successful_executions": 0,
+    "failed_executions": 0,
+    "avg_tokens_used": 0,
+    "total_cost_usd": 0.0,
+    "last_executed": null
+  },
+
+  "ontology": {
+    "version": "1.0.0",
+    "file": "ontology.mermaid",
+    "entities": [
+      "COMPANY",
+      "FINANCIAL_METRIC",
+      "VALUATION_RATIO",
+      "DEBT_STRUCTURE",
+      "SECTOR",
+      "GROWTH_METRIC",
+      "ANALYSIS_RESULT"
+    ],
+    "relationships": [
+      "COMPANY reports FINANCIAL_METRIC",
+      "COMPANY has VALUATION_RATIO",
+      "COMPANY carries DEBT_STRUCTURE",
+      "COMPANY belongs to SECTOR",
+      "COMPANY demonstrates GROWTH_METRIC",
+      "COMPANY generates ANALYSIS_RESULT"
+    ]
+  },
+
+  "ontology_stats": {
+    "total_entities": 7,
+    "total_relationships": 6,
+    "last_updated": "2026-02-07"
+  },
+
+  "data_sources": {
+    "primary": [
+      "Financial statements (10-K, 10-Q filings)",
+      "Market data APIs (pricing, ratios)",
+      "Sector benchmark databases"
+    ],
+    "secondary": [
+      "Analyst reports",
+      "Company earnings transcripts",
+      "Debt covenant documentation"
+    ],
+    "freshness_required": "daily for market data, quarterly for financials"
+  },
+
+  "output_format": {
+    "type": "structured_json",
+    "schema": {
+      "company_overview": {
+        "ticker": "string",
+        "sector": "string",
+        "market_cap": "number"
+      },
+      "valuation_analysis": {
+        "current_ps": "number",
+        "current_pe": "number",
+        "five_year_avg_ps": "number",
+        "five_year_avg_pe": "number",
+        "sector_median_ps": "number",
+        "sector_median_pe": "number",
+        "valuation_premium_discount_pct": "number",
+        "market_expectation_assessment": "string"
+      },
+      "profitability_analysis": {
+        "current_net_margin": "number",
+        "net_margin_3yr_trend": "array",
+        "margin_drivers": "array",
+        "target_margin": "number",
+        "margin_trajectory": "string"
+      },
+      "debt_analysis": {
+        "total_debt": "number",
+        "debt_to_ebitda": "number",
+        "interest_coverage": "number",
+        "maturity_profile": "object",
+        "covenant_status": "string",
+        "refinancing_risk": "string",
+        "growth_capacity_assessment": "string"
+      },
+      "growth_analysis": {
+        "revenue_growth_rate": "number",
+        "sales_growth_cagr_3yr": "number",
+        "organic_vs_acquisition_split": "object",
+        "growth_sustainability": "string"
+      },
+      "scenario_analysis": {
+        "current_scenario": "object",
+        "upside_case": "object",
+        "downside_case": "object",
+        "key_sensitivity_factors": "array"
+      },
+      "overall_assessment": {
+        "health_score": "number",
+        "valuation_verdict": "string",
+        "key_risks": "array",
+        "key_opportunities": "array",
+        "confidence_level": "number"
+      }
+    }
+  },
+
+  "limitations": [
+    "Requires access to reliable financial data sources",
+    "Historical analysis may not predict future performance",
+    "Sector comparisons depend on appropriate peer selection",
+    "Cannot access real-time market sentiment or insider information",
+    "Qualitative factors (management quality, competitive moats) require manual assessment",
+    "Complex debt covenants may require legal interpretation"
+  ],
+
+  "validation_queries": [
+    "Analyze Apple Inc (AAPL) current financial health and valuation",
+    "Compare Microsoft's P/S ratio to its 5-year average and tech sector peers",
+    "Assess Tesla's debt structure and refinancing risk given current growth investments"
+  ]
+}

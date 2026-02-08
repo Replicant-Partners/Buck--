@@ -1,0 +1,95 @@
+erDiagram
+    COMPANY ||--o{ FINANCIAL_METRIC : reports
+    COMPANY ||--o{ VALUATION_RATIO : has
+    COMPANY ||--o{ DEBT_STRUCTURE : carries
+    COMPANY ||--|| SECTOR : "belongs to"
+    COMPANY ||--o{ GROWTH_METRIC : demonstrates
+
+    COMPANY {
+        string company_id PK
+        string ticker
+        string name
+        string sector
+        float market_cap
+        datetime last_updated
+    }
+
+    FINANCIAL_METRIC {
+        string metric_id PK
+        string company_id FK
+        string metric_type "revenue|net_margin|ebitda|cash_flow"
+        float current_value
+        float previous_year_value
+        float five_year_avg
+        string period "Q1-2024|FY-2023"
+        float yoy_change_pct
+        datetime reported_date
+    }
+
+    VALUATION_RATIO {
+        string ratio_id PK
+        string company_id FK
+        string ratio_type "P/S|P/E|P/B|EV/EBITDA"
+        float current_ratio
+        float five_year_avg
+        float sector_median
+        float sector_quartile_25
+        float sector_quartile_75
+        float implied_premium_discount_pct
+        datetime calculation_date
+    }
+
+    DEBT_STRUCTURE {
+        string debt_id PK
+        string company_id FK
+        float total_debt
+        float short_term_debt
+        float long_term_debt
+        float debt_to_ebitda_ratio
+        float interest_coverage_ratio
+        float weighted_avg_interest_rate
+        string maturity_profile "near_term|mid_term|long_term"
+        string covenant_status "compliant|near_breach|breached"
+        datetime as_of_date
+    }
+
+    SECTOR {
+        string sector_id PK
+        string sector_name
+        float median_ps_ratio
+        float median_pe_ratio
+        float median_net_margin
+        float median_debt_to_ebitda
+        float avg_revenue_growth_rate
+        datetime last_updated
+    }
+
+    GROWTH_METRIC {
+        string growth_id PK
+        string company_id FK
+        string growth_type "revenue|sales|organic|acquisition"
+        float current_growth_rate
+        float three_year_cagr
+        float five_year_cagr
+        bool is_organic
+        float acquisition_contribution_pct
+        string sustainability_assessment "high|medium|low"
+        datetime calculation_date
+    }
+
+    ANALYSIS_RESULT {
+        string analysis_id PK
+        string company_id FK
+        float health_score "0-100"
+        string valuation_assessment "undervalued|fairly_valued|overvalued"
+        string margin_trend "expanding|stable|compressing"
+        string debt_risk_level "low|moderate|high"
+        string growth_sustainability "strong|moderate|weak"
+        json key_drivers
+        json improvement_scenarios
+        json downside_risks
+        float confidence_score
+        datetime generated_at
+    }
+
+    COMPANY ||--o{ ANALYSIS_RESULT : generates
